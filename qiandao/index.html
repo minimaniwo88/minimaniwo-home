@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>签到成功</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    min-height:100vh;
+    background: linear-gradient(160deg, #fff8e7 0%, #ffe9f3 55%, #e7f3ff 100%);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    overflow:hidden; position:relative;
+  }
+  .ok {
+    font-size:15px; letter-spacing:.5em; color:#b8860b;
+    border:1.5px solid #e5c15c; border-radius:999px; padding:7px 18px 7px 24px;
+    background:rgba(255,255,255,.65); margin-bottom:34px;
+  }
+  .main {
+    font-size:15vw; font-weight:800; color:#d43a2f; text-align:center; line-height:1.25;
+    text-shadow:0 3px 0 #ffd9d4, 0 10px 28px rgba(212,58,47,.25);
+    animation: pop .7s cubic-bezier(.2,1.6,.4,1) both;
+    padding: 0 12px;
+  }
+  @keyframes pop { from { transform:scale(.6); opacity:0; } to { transform:scale(1); opacity:1; } }
+  .sub { margin-top:30px; font-size:16px; color:#8a8a8a; letter-spacing:.2em; }
+  .star { position:absolute; pointer-events:none; animation: twinkle 1.6s ease-in-out infinite; }
+  @keyframes twinkle {
+    0%,100% { opacity:.15; transform:scale(.7) rotate(0deg); }
+    50% { opacity:1; transform:scale(1.25) rotate(25deg); }
+  }
+</style>
+</head>
+<body>
+  <div class="ok">签 到 成 功</div>
+  <div class="main">学习使我快乐</div>
+  <div class="sub">✦ 好好学习 · 天天向上 ✦</div>
+<script>
+  var glyphs = ["✨","⭐","✦","🌟","💫"];
+  var colors = ["#f5b301","#ff6b9d","#4da3ff","#ff8c42","#b8860b"];
+  for (var i = 0; i < 42; i++) {
+    var s = document.createElement("span");
+    s.className = "star";
+    s.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+    s.style.left = Math.random()*96 + "vw";
+    s.style.top = Math.random()*94 + "vh";
+    s.style.fontSize = (13 + Math.random()*26) + "px";
+    s.style.color = colors[Math.floor(Math.random()*colors.length)];
+    s.style.animationDelay = (Math.random()*1.6) + "s";
+    document.body.appendChild(s);
+  }
+</script>
+</body>
+</html>
